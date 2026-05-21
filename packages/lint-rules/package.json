@@ -1,0 +1,67 @@
+{
+  "name": "@platform-sec/dbsc-lint-rules",
+  "version": "0.1.0",
+  "description": "ESLint and Opengrep rules that enforce @platform-sec/dbsc security invariants in integrator code",
+  "type": "module",
+  "main": "./eslint/index.js",
+  "exports": {
+    ".": {
+      "import": "./eslint/index.js"
+    }
+  },
+  "files": [
+    "eslint/index.js",
+    "eslint/no-unrestricted-jwt-verify.js",
+    "opengrep/no-unrestricted-jwt-verify.yml",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test eslint/*.test.js && opengrep test opengrep",
+    "lint": "eslint --max-warnings=0 \"eslint/**/*.js\" \"*.js\""
+  },
+  "peerDependencies": {
+    "eslint": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://platformsecurity.dev/dbsc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/platform-sec/dbsc.git",
+    "directory": "packages/lint-rules"
+  },
+  "bugs": {
+    "url": "https://github.com/platform-sec/dbsc/issues"
+  },
+  "funding": {
+    "type": "consulting",
+    "url": "https://appsec.science"
+  },
+  "author": "AppSec Science LLC <contact@appsec.science> (https://appsec.science)",
+  "license": "MIT",
+  "keywords": [
+    "dbsc",
+    "eslint",
+    "eslint-plugin",
+    "opengrep",
+    "semgrep",
+    "jose",
+    "jwt",
+    "security",
+    "lint"
+  ]
+}

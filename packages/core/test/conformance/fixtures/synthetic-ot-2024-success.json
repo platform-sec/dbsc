@@ -1,0 +1,31 @@
+{
+  "name": "Synthetic ES256 registration on origin-trial era headers",
+  "description": "Same as the wd-2025 happy-path fixture but exercises the older Secure-Session-* header naming era. Locks compatibility with origin-trial-era Chrome.",
+  "config": {
+    "origin": "https://app.example.test",
+    "protocolEra": "ot-2024",
+    "now": 1715000000,
+    "randomSeed": 0,
+    "sessionId": "fixture-session-005"
+  },
+  "registration": {
+    "scope": {
+      "origin": "https://app.example.test",
+      "includeSite": false,
+      "rules": [
+        { "type": "include", "domain": "app.example.test", "path": "/app" }
+      ]
+    },
+    "credentials": [
+      { "type": "cookie", "name": "sid", "value": "opaque-token", "attributes": {} }
+    ]
+  },
+  "jwt": {
+    "mode": "synthesize",
+    "alg": "ES256"
+  },
+  "expect": {
+    "status": 200,
+    "outcomeOk": true
+  }
+}

@@ -1,0 +1,2 @@
+secure-session-registration: (ES256 RS256); path="/.well-known/dbsc/register"; challenge="000102030405060708090a0b0c0d0e0f"
+set-cookie: dbsc-pending-id=session-0001; Domain=app.example.test; Path=/; Max-Age=300; Secure; HttpOnly; SameSite=Strict

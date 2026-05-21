@@ -1,0 +1,83 @@
+{
+  "name": "@platform-sec/dbsc",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Device Bound Session Credentials (DBSC) server implementation",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./store/memory": {
+      "types": "./dist/store/memory.d.ts",
+      "import": "./dist/store/memory.js"
+    },
+    "./conformance/store": {
+      "types": "./dist/conformance/store.d.ts",
+      "import": "./dist/conformance/store.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint --max-warnings=0 \"src/**/*.ts\" \"test/**/*.ts\" \"*.ts\"",
+    "lint:opengrep": "opengrep scan --config ../lint-rules/opengrep --error src",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "jose": "^5.9.0"
+  },
+  "peerDependencies": {
+    "vitest": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@platform-sec/dbsc-lint-rules": "workspace:*",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.59.3",
+    "vitest": "^4.1.6"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://platformsecurity.dev/dbsc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/platform-sec/dbsc.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/platform-sec/dbsc/issues"
+  },
+  "funding": {
+    "type": "consulting",
+    "url": "https://appsec.science"
+  },
+  "author": "AppSec Science LLC <contact@appsec.science> (https://appsec.science)",
+  "license": "MIT",
+  "keywords": [
+    "dbsc",
+    "device-bound-session-credentials",
+    "session",
+    "tpm",
+    "cookie-theft",
+    "security"
+  ]
+}

@@ -1,0 +1,6 @@
+HTTP 400
+content-type: application/json
+
+{
+  "error": "no_session_id"
+}

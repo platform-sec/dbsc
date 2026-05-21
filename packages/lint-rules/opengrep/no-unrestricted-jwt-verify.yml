@@ -1,0 +1,29 @@
+rules:
+  - id: dbsc-no-unrestricted-jwt-verify
+    languages: [typescript, javascript]
+    severity: ERROR
+    # Engine-version floor. The rule only uses pattern-either and pattern-not,
+    # both supported since Semgrep 1.0 / Opengrep 1.0; this floor is here so
+    # bumping it later (if we adopt new operators) is a documented signal.
+    min-version: 1.0.0
+    message: |
+      `jwtVerify` must be called with an inline options object containing
+      `algorithms: [...]`. Accepting the JWT header `alg` without pinning a
+      whitelist is the algorithm-confusion class of bug. Pinning at the
+      call site (not via a variable) keeps the whitelist visible to a
+      reviewer and refactor-proof.
+
+      Fix: jwtVerify(token, key, { algorithms: ["ES256"] }).
+    metadata:
+      category: security
+      cwe: "CWE-327: Use of a Broken or Risky Cryptographic Algorithm"
+      version: 0.1.0
+      source-package: "@platform-sec/dbsc-lint-rules"
+      references:
+        - https://github.com/platform-sec/dbsc/tree/main/packages/lint-rules#dbsc-no-unrestricted-jwt-verify
+    patterns:
+      - pattern-either:
+          - pattern: "jwtVerify($T, $K, ...)"
+          - pattern: "$X.jwtVerify($T, $K, ...)"
+      - pattern-not: "jwtVerify($T, $K, { ..., algorithms: $A, ... })"
+      - pattern-not: "$X.jwtVerify($T, $K, { ..., algorithms: $A, ... })"

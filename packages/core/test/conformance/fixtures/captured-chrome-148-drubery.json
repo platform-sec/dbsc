@@ -1,0 +1,44 @@
+{
+  "name": "Real Chrome 148 → drubery reference (captured 2026-05-12)",
+  "description": "Verbatim capture from chrome://net-export. Chrome 148 (Windows) against drubery-dbsc-test-server.deno.dev with --enable-features=DeviceBoundSessions:ForceEnableForTesting. ES256 over P-256 hardware key.",
+  "config": {
+    "origin": "https://drubery-dbsc-test-server.deno.dev",
+    "protocolEra": "ot-2024",
+    "registrationPath": "/internal/StartSession",
+    "refreshPath": "/internal/RefreshSession",
+    "pendingCookieName": "dbsc-registration-sessions-id",
+    "now": 1778612423,
+    "randomSeed": 0,
+    "sessionId": "session1"
+  },
+  "registration": {
+    "scope": {
+      "origin": "https://drubery-dbsc-test-server.deno.dev",
+      "includeSite": false,
+      "rules": [
+        { "type": "include", "domain": "drubery-dbsc-test-server.deno.dev", "path": "/trusted" },
+        { "type": "exclude", "domain": "drubery-dbsc-test-server.deno.dev", "path": "/untrusted" }
+      ]
+    },
+    "credentials": [
+      { "type": "cookie", "name": "cname", "value": "cvalue", "attributes": {} }
+    ],
+    "authorization": "auth-code-123"
+  },
+  "jwt": {
+    "mode": "captured",
+    "alg": "ES256",
+    "challenge": "ecsomqienq",
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "mzD0Mh22fNWMsfPuGockdrZo4kNC64JKXETHPfz3gW4",
+      "y": "rX8YAUDwAb8CV0AWmMRt3OVmIey_k94-Q3mvyKlq7vs"
+    },
+    "token": "eyJhbGciOiJFUzI1NiIsImp3ayI6eyJjcnYiOiJQLTI1NiIsImt0eSI6IkVDIiwieCI6Im16RDBNaDIyZk5XTXNmUHVHb2NrZHJabzRrTkM2NEpLWEVUSFBmejNnVzQiLCJ5Ijoiclg4WUFVRHdBYjhDVjBBV21NUnQzT1ZtSWV5X2s5NC1RM212eUtscTd2cyJ9LCJ0eXAiOiJkYnNjK2p3dCJ9.eyJhdXRob3JpemF0aW9uIjoiYXV0aC1jb2RlLTEyMyIsImp0aSI6ImVjc29tcWllbnEifQ.cEE-3peGX0NH5dfRpToUSUyNHNBvfgM4GiD6_U-QqQknBZaMPz7sDkUKXNmyz5I6ZmlzV_rQ8NIx4tFVqw21Aw"
+  },
+  "expect": {
+    "status": 200,
+    "outcomeOk": true
+  }
+}

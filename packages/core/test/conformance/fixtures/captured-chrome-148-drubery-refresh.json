@@ -1,0 +1,44 @@
+{
+  "kind": "refresh",
+  "name": "Real Chrome 148 → drubery refresh (captured 2026-05-12)",
+  "description": "Verbatim refresh-round-trip capture from chrome://net-export. Chrome 148 (Windows) against drubery-dbsc-test-server.deno.dev with --enable-features=DeviceBoundSessions:ForceEnableForTesting. Server issued challenge \"erwufpzuwp\" via Secure-Session-Challenge; browser signed a refresh JWT (no jwk in header — key was pinned at registration). ES256 over P-256 hardware key, same session as the registration fixture (session1).",
+  "config": {
+    "origin": "https://drubery-dbsc-test-server.deno.dev",
+    "protocolEra": "ot-2024",
+    "refreshPath": "/internal/RefreshSession",
+    "now": 1778623319,
+    "sessionId": "session1"
+  },
+  "session": {
+    "scope": {
+      "origin": "https://drubery-dbsc-test-server.deno.dev",
+      "includeSite": false,
+      "rules": [
+        { "type": "include", "domain": "drubery-dbsc-test-server.deno.dev", "path": "/trusted" },
+        { "type": "exclude", "domain": "drubery-dbsc-test-server.deno.dev", "path": "/untrusted" }
+      ]
+    },
+    "credentials": [
+      { "type": "cookie", "name": "cname", "value": "cvalue", "attributes": {} }
+    ],
+    "publicKeyJwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "mwnJoxBzDpRf7zWScFdcZv0n6JHetTYO7r4_xVtr_h8",
+      "y": "1M8g1ajIXxZi229MOWeKpJzRzs_TpYO5om6mEgKrdbA"
+    },
+    "algorithm": "ES256",
+    "createdAt": 1778623278,
+    "expiresAt": 1778626878,
+    "challengeIssuedAt": 1778623319
+  },
+  "jwt": {
+    "mode": "captured",
+    "token": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImRic2Mrand0In0.eyJqdGkiOiJlcnd1ZnB6dXdwIn0.PlYdlm2w-HhiwJtVFI91VHDVe7pB4pC72NtqrTBlmYcpGabHaKmwt75et9g37itKVZdCCLmJ1CrSuCyWeZAOcg",
+    "challenge": "erwufpzuwp"
+  },
+  "expect": {
+    "status": 200,
+    "outcomeOk": true
+  }
+}

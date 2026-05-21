@@ -1,0 +1,67 @@
+{
+  "name": "@platform-sec/dbsc-hono",
+  "version": "0.1.0",
+  "description": "Hono adapter for @platform-sec/dbsc — Device Bound Session Credentials",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint --max-warnings=0 \"src/**/*.ts\" \"test/**/*.ts\" \"*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "@platform-sec/dbsc": "workspace:*",
+    "hono": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@platform-sec/dbsc": "workspace:*",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.3.0",
+    "hono": "^4.6.0",
+    "jose": "^5.9.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.59.3",
+    "vitest": "^4.1.6"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://platformsecurity.dev/dbsc",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/platform-sec/dbsc.git",
+    "directory": "packages/hono"
+  },
+  "bugs": {
+    "url": "https://github.com/platform-sec/dbsc/issues"
+  },
+  "funding": {
+    "type": "consulting",
+    "url": "https://appsec.science"
+  },
+  "author": "AppSec Science LLC <contact@appsec.science> (https://appsec.science)",
+  "license": "MIT",
+  "keywords": [
+    "dbsc",
+    "hono",
+    "device-bound-session-credentials",
+    "session"
+  ]
+}

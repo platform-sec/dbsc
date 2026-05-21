@@ -1,0 +1,5 @@
+HTTP 401
+content-type: text/plain;charset=UTF-8
+sec-session-challenge: "101112131415161718191a1b1c1d1e1f";id="session-0001"
+
+(empty body)

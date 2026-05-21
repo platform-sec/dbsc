@@ -1,0 +1,26 @@
+HTTP 200
+content-type: application/json
+set-cookie: sid=opaque-token; Domain=app.example.test; Path=/; Secure; HttpOnly; SameSite=Strict
+
+{
+  "session_identifier": "session-0001",
+  "refresh_url": "/.well-known/dbsc/refresh",
+  "scope": {
+    "origin": "https://app.example.test",
+    "include_site": false,
+    "scope_specification": [
+      {
+        "type": "include",
+        "domain": "app.example.test",
+        "path": "/app"
+      }
+    ]
+  },
+  "credentials": [
+    {
+      "type": "cookie",
+      "name": "sid",
+      "attributes": "Domain=app.example.test; Path=/; Secure; HttpOnly; SameSite=Strict;"
+    }
+  ]
+}

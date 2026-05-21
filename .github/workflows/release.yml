@@ -1,0 +1,198 @@
+name: Release
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish package tarballs to npm
+        type: boolean
+        default: false
+      upload-provenance:
+        description: Upload SLSA provenance to an existing release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-source:
+    name: Validate release source
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Fetch main
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
+
+      - name: Require release tag to be on main
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+
+          git check-ref-format "refs/tags/${RELEASE_TAG}"
+          git fetch --force origin "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
+
+          tag_sha="$(git rev-list -n 1 "refs/tags/${RELEASE_TAG}")"
+          if ! git merge-base --is-ancestor "$tag_sha" origin/main; then
+            echo "Release tag ${RELEASE_TAG} (${tag_sha}) is not reachable from origin/main." >&2
+            exit 1
+          fi
+
+      - name: Require manual dispatch from main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "Manual releases must be dispatched from main; got ${GITHUB_REF}." >&2
+            exit 1
+          fi
+
+  package:
+    name: Package npm tarballs
+    needs:
+      - validate-source
+    runs-on: ubuntu-latest
+
+    # Redis is required by `@platform-sec/dbsc-store-redis` tests. Without
+    # the service the `pnpm -r test` step would fail at connect time. The
+    # test honors REDIS_URL, so we point it at the service container.
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+
+    env:
+      REDIS_URL: redis://127.0.0.1:6379
+
+    outputs:
+      subjects: ${{ steps.subjects.outputs.subjects }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.33.4
+          run_install: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          registry-url: https://registry.npmjs.org
+
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@latest
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm -r lint
+
+      - name: Build
+        run: pnpm -r build
+
+      - name: Test
+        run: pnpm -r test
+
+      - name: Pack packages
+        run: |
+          mkdir -p artifacts
+          pnpm --filter @platform-sec/dbsc pack --pack-destination "$PWD/artifacts"
+          pnpm --filter @platform-sec/dbsc-hono pack --pack-destination "$PWD/artifacts"
+          pnpm --filter @platform-sec/dbsc-store-redis pack --pack-destination "$PWD/artifacts"
+          pnpm --filter @platform-sec/dbsc-lint-rules pack --pack-destination "$PWD/artifacts"
+
+      - name: Generate SLSA subjects
+        id: subjects
+        run: |
+          (
+            cd artifacts
+            sha256sum ./*.tgz | sed 's#  ./#  #'
+          ) | tee artifacts/SHA256SUMS
+          echo "subjects=$(base64 -w0 artifacts/SHA256SUMS)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload npm tarballs
+        if: ${{ !env.ACT }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs
+          path: |
+            artifacts/*.tgz
+            artifacts/SHA256SUMS
+          if-no-files-found: error
+
+  slsa-provenance:
+    name: SLSA provenance
+    needs:
+      - package
+    if: github.event_name == 'release' || inputs.upload-provenance
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@f7dd8c54c2067bafc12ca7a55595d5ee9b75204a # v2.1.0
+    with:
+      base64-subjects: ${{ needs.package.outputs.subjects }}
+      provenance-name: npm-packages.intoto.jsonl
+      upload-assets: ${{ github.event_name == 'release' }}
+
+  publish:
+    name: Publish to npm
+    needs:
+      - package
+      - slsa-provenance
+    if: always() && needs.package.result == 'success' && (github.event_name == 'release' || inputs.publish) && (needs.slsa-provenance.result == 'success' || needs.slsa-provenance.result == 'skipped')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          registry-url: https://registry.npmjs.org
+
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@latest
+
+      - name: Download npm tarballs
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-tarballs
+          path: artifacts
+
+      - name: Publish packages with npm provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          for tarball in artifacts/*.tgz; do
+            npm publish "$tarball" --access public --provenance
+          done

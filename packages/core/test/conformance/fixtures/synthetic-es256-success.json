@@ -1,0 +1,37 @@
+{
+  "name": "Synthetic ES256 registration — happy path",
+  "description": "Spec-derived synthetic fixture demonstrating a successful ES256 registration. Re-signs the JWT each run using an ephemeral keypair; the test asserts our server accepts a well-formed registration.",
+  "config": {
+    "origin": "https://app.example.test",
+    "protocolEra": "wd-2025",
+    "now": 1715000000,
+    "randomSeed": 0,
+    "sessionId": "fixture-session-001"
+  },
+  "registration": {
+    "scope": {
+      "origin": "https://app.example.test",
+      "includeSite": false,
+      "rules": [
+        { "type": "include", "domain": "app.example.test", "path": "/app" }
+      ]
+    },
+    "credentials": [
+      {
+        "type": "cookie",
+        "name": "sid",
+        "value": "opaque-token-abc",
+        "attributes": {}
+      }
+    ],
+    "userId": "user-42"
+  },
+  "jwt": {
+    "mode": "synthesize",
+    "alg": "ES256"
+  },
+  "expect": {
+    "status": 200,
+    "outcomeOk": true
+  }
+}

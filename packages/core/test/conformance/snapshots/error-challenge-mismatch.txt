@@ -1,0 +1,6 @@
+HTTP 401
+content-type: application/json
+
+{
+  "error": "challenge_mismatch"
+}
