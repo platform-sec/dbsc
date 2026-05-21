@@ -106,14 +106,14 @@ jobs:
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
 
       - name: Setup Node (act)
         if: ${{ env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -147,14 +147,14 @@ jobs:
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
           cache: pnpm
 
       - name: Setup Node (act)
         if: ${{ env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
 
@@ -205,14 +205,14 @@ jobs:
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
           cache: pnpm
 
       - name: Setup Node (act)
         if: ${{ env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
 
@@ -249,14 +249,14 @@ jobs:
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
           cache: pnpm
 
       - name: Setup Node (act)
         if: ${{ env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
 
@@ -304,14 +304,14 @@ jobs:
 
       - name: Setup Node
         if: ${{ !env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
           cache: pnpm
 
       - name: Setup Node (act)
         if: ${{ env.ACT }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 24.x
 
